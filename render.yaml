@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tether
+    runtime: node
+    plan: starter          # persistent disks need a paid instance
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: tether-data
+      mountPath: /var/data
+      sizeGB: 1

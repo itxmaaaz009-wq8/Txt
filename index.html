@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tether</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<!-- Landing: create or no room yet -->
+<main id="landing" class="screen">
+  <div class="landing-card">
+    <h1>Tether</h1>
+    <p class="sub">A quiet line between two people. Text, voice notes, and calls — nothing else, no one else.</p>
+    <button id="createRoomBtn" class="btn-primary">Create your private room</button>
+    <p id="landingError" class="error"></p>
+    <div class="divider"><span>or join with a code</span></div>
+    <input id="codeInput" class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="9" placeholder="0000 0000" autocomplete="off" />
+    <button id="joinCodeBtn" class="btn-ghost full">Join room</button>
+    <p id="joinError" class="error"></p>
+  </div>
+</main>
+
+<!-- Link-sharing screen, shown right after creating a room -->
+<main id="shareScreen" class="screen hidden">
+  <div class="landing-card">
+    <h1>Room made</h1>
+    <p class="sub">Give them this 8-digit code (valid for 15 minutes, one use), or send the full link below.</p>
+    <div id="codeDisplay" class="code-display">--------</div>
+    <div class="link-row">
+      <input id="linkInput" readonly />
+      <button id="copyLinkBtn" class="btn-ghost">Copy</button>
+    </div>
+    <button id="shareLinkBtn" class="btn-ghost full">Share link…</button>
+    <p class="sub small">This link carries the room's encryption key after the <code>#</code>. It's only ever seen by your and their browser — never by the server.</p>
+    <button id="enterRoomBtn" class="btn-primary">Enter the room</button>
+  </div>
+</main>
+
+<!-- Name prompt -->
+<main id="namePrompt" class="screen hidden">
+  <div class="landing-card">
+    <h1>What should they call you?</h1>
+    <input id="nameInput" maxlength="30" placeholder="Your name" />
+    <button id="nameContinueBtn" class="btn-primary">Continue</button>
+  </div>
+</main>
+
+<!-- Chat room -->
+<main id="room" class="screen hidden">
+  <header class="room-header">
+    <div class="peer-info">
+      <span id="peerDot" class="dot offline"></span>
+      <span id="peerLabel">Waiting for them to join…</span>
+    </div>
+    <button id="callBtn" class="icon-btn" title="Start a voice call">&#9742;</button>
+  </header>
+
+  <div id="messages" class="messages"></div>
+
+  <footer class="composer">
+    <button id="recordBtn" class="icon-btn" title="Record a voice message">&#9679;</button>
+    <input id="textInput" type="text" placeholder="Say something…" autocomplete="off" />
+    <button id="sendBtn" class="btn-primary small">Send</button>
+  </footer>
+</main>
+
+<!-- Incoming / active call overlay -->
+<div id="callOverlay" class="call-overlay hidden">
+  <div class="call-card">
+    <p id="callStatus">Calling…</p>
+    <audio id="remoteAudio" autoplay></audio>
+    <div class="call-actions">
+      <button id="callAcceptBtn" class="btn-primary hidden">Accept</button>
+      <button id="callDeclineBtn" class="btn-ghost hidden">Decline</button>
+      <button id="callEndBtn" class="btn-ghost hidden">End call</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
